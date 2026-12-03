@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Build Night — CampusConnect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6D5EF8',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#5543DF',
+        'primary-container': '#F3EEFF',
+        'on-primary-container': '#2600A1',
+        'background': '#F8FAFC',
+        'on-background': '#111827',
+        'surface': '#FFFFFF',
+        'on-surface': '#111827',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'on-surface-variant': '#475569',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'success': '#10B981',
+        'on-success': '#054232',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'danger': '#F97360',
+        'on-danger': '#450A0A',
+        'danger-container': '#FFF1F0',
+        'on-danger-container': '#9A3412',
+        'disabled': '#E2E8F0',
+        'on-disabled': '#5B697E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700;800&amp;family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 w-full bg-surface border-b border-outline">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <a href="../event-catalog/EventCatalog.html" class="inline-flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+          </span>
+          <span class="font-headline text-title-lg text-on-surface tracking-tight" data-design-text-token="title-lg">CampusConnect</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="../event-catalog/EventCatalog.html" aria-current="page" class="inline-flex items-center py-2 border-b-2 border-primary font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+            Explore Events
+          </a>
+          <a href="../my-registrations/RegistrationConfirmation.html" class="inline-flex items-center py-2 border-b-2 border-transparent font-label text-label-lg text-on-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+            My Registrations
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <div data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm pl-1.5 pr-3 py-1.5 rounded-full bg-surface-subtle border border-outline text-on-surface">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary-container text-on-primary-container">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person</span>
+            </span>
+            <span class="hidden sm:inline font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">student1@campus.edu</span>
+          </div>
+          <button type="button" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-surface-subtle text-on-surface hover:bg-outline transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav" aria-label="Mobile navigation" class="hidden md:hidden border-t border-outline bg-surface px-gutter-md py-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <a href="../event-catalog/EventCatalog.html" class="px-gutter-md py-2 rounded bg-primary-container font-label text-label-lg text-on-primary-container" data-design-text-token="label-lg">Explore Events</a>
+          <a href="../my-registrations/RegistrationConfirmation.html" class="px-gutter-md py-2 rounded font-label text-label-lg text-on-surface-subtle hover:bg-surface-subtle" data-design-text-token="label-lg">My Registrations</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-4xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="mb-gutter-lg">
+        <ol class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface-subtle">
+          <li>
+            <a href="../event-catalog/EventCatalog.html" class="hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="body-md">Explore Events</a>
+          </li>
+          <li aria-hidden="true" class="text-on-surface-subtle">&gt;</li>
+          <li aria-current="page" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">AI Build Night</li>
+        </ol>
+      </nav>
+
+      <!-- Event Details Card -->
+      <article class="bg-surface border border-outline rounded-md overflow-hidden">
+        <!-- Event Hero Banner -->
+        <div class="aspect-video max-h-80 w-full bg-surface-subtle overflow-hidden border-b border-outline">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBDUItYW3En6ugcoBbcQCypPdLJJtmxV4JkYQzJoPim9kks4YJo9fycHfsjL_OC7R3q6nRcaDZM1hF-Fe8GHTLsTAXwKVSFaqG3Iz69FasqD45gar5r6xEwGVEyLSrfHo09KoUaIDZAvYksJgZzBrrKX2V8XEyRALaTSiUCIOnaslhWsVsJnl3-9691yd5c20C_-CyrMuaOG3w78CdO9dbNzvHZo9LBIyEgV61MzPMClC_mSravs0aCPR_mI8E" alt="Students collaborating at AI Build Night" class="w-full h-full object-cover">
+        </div>
+
+        <div class="p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+          <!-- Title -->
+          <div class="flex flex-col gap-gutter-md">
+            <h1 class="font-display text-display-md-mobile md:text-display-md text-on-surface text-balance" data-design-text-token="display-md">
+              AI Build Night
+            </h1>
+
+            <!-- Key Facts Badges in a Row -->
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-surface-subtle border border-outline text-on-surface">
+                <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">calendar_today</span>
+                <span class="font-label text-label-lg tabular-nums" data-design-text-token="label-lg">12 Nov</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-surface-subtle border border-outline text-on-surface">
+                <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">schedule</span>
+                <span class="font-label text-label-lg tabular-nums" data-design-text-token="label-lg">5:00 PM</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-surface-subtle border border-outline text-on-surface">
+                <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">location_on</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Main Campus</span>
+              </span>
+              <span data-component-id="badge-seats" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">group</span>
+                <span class="font-label text-label-lg tabular-nums" data-design-text-token="label-lg">8 seats left</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Description Paragraph -->
+          <p class="font-body text-body-lg text-on-surface-subtle max-w-prose text-pretty" data-design-text-token="body-lg">
+            Join fellow builders, designers, and researchers for an evening of hands-on prototyping with modern AI models. Bring your laptop and an idea—we will provide API credits, pizza, and mentor support to help you ship a working demo before the night wraps up.
+          </p>
+
+          <!-- Primary Call-To-Action Button: 3 States Shown Side-by-Side -->
+          <section aria-label="Registration button states" class="pt-gutter-lg border-t border-outline flex flex-col gap-gutter-md">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Registration Action States</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-start">
+              <!-- State A (Default) -->
+              <div class="flex flex-col gap-gutter-sm p-gutter-md rounded-md bg-background border border-outline">
+                <span class="font-label text-label-md text-on-surface-subtle" data-design-text-token="label-md">State A: Default</span>
+                <!-- COMPONENT: button-primary -->
+                <a href="../my-registrations/RegistrationConfirmation.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border-2 border-transparent bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Register Now</span>
+                </a>
+              </div>
+
+              <!-- State B (Event Full) -->
+              <div class="flex flex-col gap-gutter-sm p-gutter-md rounded-md bg-background border border-outline">
+                <span class="font-label text-label-md text-on-surface-subtle" data-design-text-token="label-md">State B: Event Full</span>
+                <!-- COMPONENT: button-primary-disabled -->
+                <button type="button" disabled data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border-2 border-transparent bg-disabled text-on-disabled cursor-not-allowed">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Event Full</span>
+                </button>
+                <div class="flex justify-start">
+                  <!-- COMPONENT: badge-danger -->
+                  <span data-component-id="badge-danger" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded-full bg-danger-container text-on-danger-container">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">error</span>
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Registration is full</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- State C (Already Registered) -->
+              <div class="flex flex-col gap-gutter-sm p-gutter-md rounded-md bg-background border border-outline">
+                <span class="font-label text-label-md text-on-surface-subtle" data-design-text-token="label-md">State C: Already Registered</span>
+                <!-- COMPONENT: button-registered -->
+                <button type="button" data-component-id="button-registered" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border-2 border-success bg-success-container text-on-success-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-success focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Registered</span>
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var mobileNav = document.getElementById('mobile-nav');
+      if (menuBtn && mobileNav) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = mobileNav.classList.toggle('hidden');
+          menuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
